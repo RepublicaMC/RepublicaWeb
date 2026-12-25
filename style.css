@@ -6,7 +6,6 @@
     --surface: #151412;
     --surface-2: #211f1c;
     --border: #2c2925;
-    --edge: #4a443b;
     --text: #f4f2ee;
     --muted: #aca69c;
 
@@ -15,20 +14,7 @@
     --online: #6dd9a8;
     --offline: #ff6b6b;
 
-    --sans: "Noto Sans", system-ui, sans-serif;
-}
-
-@font-face {
-    font-family: "Minecraft";
-    src: url("https://cdn.jsdelivr.net/gh/IdreesInc/Minecraft-Font@v1.0/Minecraft.otf");
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "Minecraft";
-    src: url("https://cdn.jsdelivr.net/gh/IdreesInc/Minecraft-Font@v1.0/Minecraft-Bold.otf");
-    font-weight: 700;
-    font-display: swap;
+    --sans: "Archivo", system-ui, sans-serif;
 }
 
 * {
@@ -73,7 +59,8 @@ header {
     top: 0;
     z-index: 1;
     border-bottom: 1px solid var(--border);
-    background: var(--bg);
+    background: rgb(13 12 11 / 80%);
+    backdrop-filter: blur(12px) saturate(1.5);
 }
 
 header .container {
@@ -87,6 +74,8 @@ header .container {
     display: flex;
     align-items: center;
     gap: 0.625rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
 }
 
 .brand img {
@@ -95,12 +84,12 @@ header .container {
 
 nav {
     display: flex;
-    align-items: center;
     gap: 0.25rem;
 }
 
 nav a {
     padding: 0.5rem 0.75rem;
+    border-radius: 6px;
     color: var(--muted);
     font-size: 0.875rem;
     font-weight: 500;
@@ -119,30 +108,6 @@ nav svg {
     fill: currentColor;
 }
 
-/* the Minecraft font, only sharp at multiples of 9px */
-.brand,
-header nav a,
-footer nav a,
-.page h2,
-.scene .lead,
-.scene code,
-.scene .badge,
-.card-bottom {
-    font: 400 18px/27px "Minecraft", var(--sans);
-    text-shadow: 2px 2px 0 rgb(0 0 0 / 60%);
-}
-
-h1 {
-    font: 700 36px/45px "Minecraft", var(--sans);
-    text-shadow: 4px 4px 0 #3d3c3b;
-}
-
-h1 span {
-    display: block;
-    color: var(--accent);
-    text-shadow: 4px 4px 0 #322a1b;
-}
-
 /* hero */
 
 .hero {
@@ -153,45 +118,50 @@ h1 span {
     padding-block: 4rem;
 }
 
+h1 {
+    font-size: clamp(2.75rem, 6vw, 4.25rem);
+    font-weight: 600;
+    font-stretch: 115%;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+}
+
+h1 span {
+    display: block;
+    color: var(--accent);
+}
+
 .lead {
     max-width: 30rem;
     margin-top: 1.5rem;
-    color: #c9c4bb;
+    color: var(--muted);
+    font-size: 1.1875rem;
 }
 
-/* the homepage picture, with a blocky fade on top of it */
+/* the homepage picture, fading into the page around the text */
 .scene {
     position: relative;
     isolation: isolate;
-    align-items: start;
-    padding: 0;
-}
-
-.scene > div {
-    padding-block: 13rem 4rem;
-}
-
-.scene::before,
-.scene::after {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: -1;
-    height: 24rem;
-    content: "";
 }
 
 .scene::before {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 26rem;
     background: url("background.webp") 62% top / cover;
+    mask-image: linear-gradient(#000 40%, transparent);
+    content: "";
 }
 
-.scene::after {
-    background: url("fade-bottom.png") left bottom / 1536px 240px repeat-x;
-    image-rendering: pixelated;
+.scene .hero {
+    align-items: start;
+    padding-top: 13rem;
 }
 
 .scene .card {
-    max-width: 27rem;
-    margin: 2rem 2px 0;
+    max-width: 26rem;
+    margin-top: 2rem;
 }
 
 /* both icons share one cell so they swap in place */
@@ -206,16 +176,11 @@ h1 span {
 
 /* status card */
 
-/* pixel edges with the corners left out, like a tooltip in game */
-.card,
-.search,
-.page > .address {
-    background: var(--surface);
-    box-shadow: 0 -2px 0 var(--edge), 0 2px 0 var(--edge), -2px 0 0 var(--edge), 2px 0 0 var(--edge);
-}
-
 .card {
     overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
 }
 
 .card-top,
@@ -230,6 +195,7 @@ h1 span {
 .card-top {
     width: 100%;
     border: 0;
+    border-radius: 13px 13px 0 0;
     background: none;
     color: inherit;
     font: inherit;
@@ -248,6 +214,7 @@ h1 span {
 
 .badge {
     padding: 0.125rem 0.625rem;
+    border-radius: 6px;
     background: var(--accent-soft);
     color: var(--accent);
     font-size: 0.875rem;
@@ -272,34 +239,41 @@ code {
 }
 
 .icon svg {
-    display: block;
-    width: 18px;
-    fill: currentColor;
-    shape-rendering: crispEdges;
+    width: 1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
 }
 
 .card-bottom {
     justify-content: space-between;
+    border-top: 1px solid var(--border);
     padding-right: 0.75rem;
-    border-top: 2px solid var(--border);
+    font-size: 0.875rem;
+}
+
+#message {
+    font-weight: 500;
 }
 
 #state {
     display: flex;
-    align-items: center;
+    align-items: baseline;
     gap: 0.5rem;
     color: var(--state, var(--muted));
 }
 
-/* the connection bars from the server list */
+/* the connection bars from the server list, as tall as the text */
 #state::before {
-    width: 18px;
-    height: 16px;
-    background: linear-gradient(currentColor 0 0) 0 100% / 2px 4px,
-        linear-gradient(currentColor 0 0) 4px 100% / 2px 6px,
-        linear-gradient(currentColor 0 0) 8px 100% / 2px 10px,
-        linear-gradient(currentColor 0 0) 12px 100% / 2px 12px,
-        linear-gradient(currentColor 0 0) 16px 100% / 2px 16px;
+    width: 14px;
+    height: 10px;
+    background: linear-gradient(currentColor 0 0) 0 100% / 2px 2px,
+        linear-gradient(currentColor 0 0) 3px 100% / 2px 4px,
+        linear-gradient(currentColor 0 0) 6px 100% / 2px 6px,
+        linear-gradient(currentColor 0 0) 9px 100% / 2px 8px,
+        linear-gradient(currentColor 0 0) 12px 100% / 2px 10px;
     background-repeat: no-repeat;
     content: "";
 }
@@ -324,8 +298,14 @@ code {
     text-wrap: pretty;
 }
 
+.page h1 {
+    font-size: clamp(2.25rem, 5vw, 3rem);
+}
+
 .page h2 {
     margin-top: 2.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
 }
 
 .page p {
@@ -347,6 +327,9 @@ code {
     max-width: 20rem;
     margin-top: 2rem;
     padding: 0 0.625rem 0 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
     cursor: text;
 }
 
@@ -382,6 +365,8 @@ code {
 
 kbd {
     padding: 0 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
     background: var(--surface-2);
     color: var(--muted);
     font: 500 0.875rem/1.5rem var(--sans);
@@ -458,6 +443,9 @@ small {
     display: flex;
     max-width: 26rem;
     margin-top: 2rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--surface);
 }
 
 .page > .address:hover {
@@ -668,7 +656,7 @@ summary::after {
 footer {
     border-top: 1px solid var(--border);
     color: var(--muted);
-    font-size: 0.8125rem;
+    font-size: 0.875rem;
 }
 
 footer .container {
@@ -682,57 +670,26 @@ footer .container {
 
 footer nav {
     flex-wrap: wrap;
-    margin: 0 -0.5rem;
-}
-
-footer nav a {
-    padding-inline: 0.5rem;
-}
-
-@media (min-width: 40rem) {
-    h1 {
-        font-size: 45px;
-        line-height: 54px;
-        text-shadow: 5px 5px 0 #3d3c3b;
-    }
-
-    h1 span {
-        text-shadow: 5px 5px 0 #322a1b;
-    }
+    margin: 0 -0.75rem;
 }
 
 @media (min-width: 56rem) {
-    .hero h1 {
-        font-size: 63px;
-        line-height: 72px;
-        text-shadow: 7px 7px 0 #3d3c3b;
-    }
-
-    .hero h1 span {
-        text-shadow: 7px 7px 0 #322a1b;
-    }
-
-    .scene {
-        align-items: center;
-    }
-
-    .scene > div {
-        padding-block: 4rem;
-    }
-
-    .scene::before,
-    .scene::after {
-        inset: 0 0 0 32%;
-        height: auto;
+    .hero {
+        grid-template-columns: 1fr 1fr;
     }
 
     .scene::before {
-        background-position: 65% center;
+        inset: 0 0 0 auto;
+        width: 68%;
+        height: auto;
+        background: linear-gradient(transparent 55%, var(--bg) 90%),
+            url("background.webp") 65% center / cover;
+        mask-image: linear-gradient(90deg, transparent, #000 65%);
     }
 
-    .scene::after {
-        background: url("fade-left.png") left top / 44vw auto repeat-y,
-            url("fade-bottom.png") left bottom / 1536px 240px repeat-x;
+    .scene .hero {
+        align-items: center;
+        padding-top: 4rem;
     }
 }
 
@@ -743,20 +700,11 @@ footer nav a {
 
     header nav {
         gap: 0;
-        margin-right: -0.375rem;
+        margin-right: -0.625rem;
     }
 
     header nav a {
-        padding-inline: 0.375rem;
-    }
-
-    .scene .card-top {
-        gap: 0.375rem;
-        padding-right: 0.375rem;
-    }
-
-    .scene .icon {
-        width: 1.75rem;
+        padding-inline: 0.625rem;
     }
 
     /* tighter links, so each row fits */
@@ -773,20 +721,5 @@ footer nav a {
 
     pre {
         font-size: 0.8125rem;
-    }
-}
-
-@media (max-width: 22rem) {
-    .brand {
-        font-size: 0;
-    }
-
-    .scene .badge {
-        display: none;
-    }
-
-    h1 {
-        font-size: 27px;
-        line-height: 36px;
     }
 }
