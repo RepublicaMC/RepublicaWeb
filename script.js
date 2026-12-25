@@ -18,11 +18,10 @@ async function Refresh() {
         if (!Server.online) {
             Show("Offline", "Try again in a few minutes");
         } else {
-            const Count = Server.players.online;
-            Show("Online", `${Count} ${Count === 1 ? "player" : "players"} online`);
+            Show("Online", `${Server.players.online}/${Server.players.max}`);
         }
     } catch {
-        Show("?", "? players online");
+        Show("?", "?/?");
     }
 }
 
