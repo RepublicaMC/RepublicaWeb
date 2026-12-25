@@ -35,8 +35,22 @@
 </header>
 
 <main class="container hero">
-    <h1>404 <span>Page not found</span></h1>
+    <div>
+        <img src="icon.png" alt="" width="128" height="128">
+        <h1>404 <span>Page not found</span></h1>
+        <a class="back" href="./">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+            Back
+        </a>
+    </div>
 </main>
+
+<script>
+    // the page you came from, or home if you came from another site
+    if (document.referrer.startsWith(`${location.origin}/`)) {
+        document.querySelector(".back").href = document.referrer;
+    }
+</script>
 
 </body>
 </html>
