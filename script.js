@@ -22,7 +22,7 @@ async function Refresh() {
             Show("Online", `${Count} ${Count === 1 ? "player" : "players"} online`);
         }
     } catch {
-        Show("Unknown", "Couldn't check the server");
+        Show("?", "? players online");
     }
 }
 

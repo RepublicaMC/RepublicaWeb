@@ -136,6 +136,7 @@ h1 span {
     margin-top: 1.5rem;
     color: var(--muted);
     font-size: 1.1875rem;
+    text-wrap: balance;
 }
 
 /* the homepage picture, fading into the page around the text */
@@ -430,6 +431,7 @@ small {
     display: block;
     color: var(--muted);
     font-size: 0.875rem;
+    font-style: italic;
 }
 
 .page .empty {
@@ -450,20 +452,6 @@ small {
 
 .page > .address:hover {
     background: var(--surface-2);
-}
-
-.page > .jump {
-    flex-wrap: wrap;
-    margin: 1rem -0.75rem 0;
-}
-
-.jump a {
-    color: var(--muted);
-    text-decoration: none;
-}
-
-.jump a:hover {
-    color: var(--text);
 }
 
 .page > .parts {
@@ -490,26 +478,6 @@ small {
 
 .part h2 {
     margin-top: 0;
-}
-
-dl {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 0.5rem 1.5rem;
-    margin-top: 1.25rem;
-}
-
-dt {
-    font-weight: 500;
-}
-
-dd {
-    margin: 0;
-    color: var(--muted);
-}
-
-.errors dt {
-    color: var(--offline);
 }
 
 figcaption {
@@ -547,6 +515,8 @@ pre div:empty {
 /* a row in an example, which opens its explanation */
 
 summary {
+    display: flex;
+    flex-wrap: wrap;
     margin: 0 -0.5rem;
     padding: 0.125rem 0.5rem;
     border-radius: 6px;
@@ -567,7 +537,7 @@ summary:focus-visible {
     outline-offset: -2px;
 }
 
-summary::after {
+summary > :first-child::after {
     display: inline-block;
     width: 0.4em;
     height: 0.4em;
@@ -575,36 +545,31 @@ summary::after {
     border: solid var(--muted);
     border-width: 0 1.5px 1.5px 0;
     transform: translateY(-0.1em) rotate(-45deg);
-    transition: transform 0.15s;
     content: "";
 }
 
-[open] > summary::after {
-    transform: translateY(-0.2em) rotate(45deg);
+[open] > summary > :first-child::after,
+details:not([open]) .note {
+    display: none;
 }
 
-.page pre p {
-    display: flex;
-    gap: 0.625rem;
-    margin: 0.25rem 0 0.625rem 1rem;
-    color: var(--text);
-    font: 0.875rem/1.5 var(--sans);
+/* at the end of the line, or under it when there's no room */
+.note {
+    margin-left: 2ch;
+    font-style: italic;
     white-space: normal;
-}
-
-/* the gold | from our messages in game */
-.page pre p::before {
-    flex: none;
-    width: 2px;
-    margin-block: 0.125rem;
-    border-radius: 1px;
-    background: var(--accent);
-    content: "";
 }
 
 @media (min-width: 56rem) {
     .page > .parts {
         grid-template-columns: 1fr 1fr;
+    }
+
+    /* players, centered under the other two */
+    .part:last-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc(50% - 1.5rem);
     }
 }
 
@@ -708,14 +673,12 @@ footer nav {
     }
 
     /* tighter links, so each row fits */
-    footer nav,
-    .page > .jump {
+    footer nav {
         gap: 0;
         margin-inline: -0.5rem;
     }
 
-    footer nav a,
-    .jump a {
+    footer nav a {
         padding-inline: 0.5rem;
     }
 

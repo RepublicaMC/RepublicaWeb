@@ -31,7 +31,7 @@
 
 <main class="container page">
     <h1>API</h1>
-    <p>Town, nation and player data for your own bots and tools. Read-only JSON, with dates in UTC. Click a field in an example to see what it means.</p>
+    <p>Look up any town, nation or player on Republica.</p>
 
     <button class="card card-top address" type="button" data-copy="https://api.republicamc.net">
         <span class="badge">URL</span>
@@ -42,12 +42,7 @@
         </span>
     </button>
 
-    <nav class="jump" aria-label="On this page">
-        <a href="#towns">Towns</a>
-        <a href="#nations">Nations</a>
-        <a href="#players">Players</a>
-        <a href="#limits">Limits</a>
-    </nav>
+    <p>Requests are rate-limited at 60 r/m.</p>
 
     <div class="parts">
         <section class="part" id="towns">
@@ -134,24 +129,6 @@
   "deaths": 7
 }</pre>
             </figure>
-        </section>
-
-        <section class="part" id="limits">
-            <div>
-                <h2>Limits</h2>
-                <p>60 requests a minute per IP address.</p>
-            </div>
-            <div>
-                <h2>Errors</h2>
-                <dl class="errors">
-                    <dt>404</dt>
-                    <dd>Name not found</dd>
-                    <dt>429</dt>
-                    <dd>Too many requests</dd>
-                    <dt>502</dt>
-                    <dd>Server offline</dd>
-                </dl>
-            </div>
         </section>
     </div>
 </main>

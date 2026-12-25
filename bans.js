@@ -1,7 +1,7 @@
 const Search = document.querySelector(".search input");
 const Table = document.querySelector("table");
 const Message = document.querySelector(".empty");
-let Empty = "Loading the bans";
+let Empty = "?";
 
 function Span(Millis) {
     const Minutes = Math.max(1, Math.round(Millis / 60_000));
@@ -23,7 +23,7 @@ function Add(Ban) {
     Length.textContent = Ban.ends ? Span(new Date(Ban.ends) - new Date(Ban.banned)) : "Permanent";
     if (Ban.ends) {
         const Left = document.createElement("small");
-        Left.textContent = `${Span(new Date(Ban.ends) - Date.now())} left`;
+        Left.textContent = `(${Span(new Date(Ban.ends) - Date.now())} left)`;
         Length.append(Left);
     }
 }
@@ -36,7 +36,7 @@ function Filter() {
     const None = Rows.every(Row => Row.hidden);
     Table.hidden = None;
     Message.hidden = !None;
-    Message.textContent = Rows.length ? "No banned player with that name" : Empty;
+    Message.textContent = Rows.length ? "?" : Empty;
 
     // so a search can be shared as a link
     history.replaceState(null, "", Name ? `?player=${encodeURIComponent(Name)}` : location.pathname);
@@ -53,7 +53,7 @@ async function Load() {
             .forEach(Add);
         Empty = "No players are banned right now";
     } catch {
-        Empty = "Couldn't load the bans";
+        Empty = "?";
     }
     Filter();
 }

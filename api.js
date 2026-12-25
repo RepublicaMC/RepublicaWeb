@@ -9,37 +9,37 @@ for (const Button of document.querySelectorAll("[data-copy]")) {
 // what each field in the examples means
 const Notes = {
     towns: {
-        name: "The town's name.",
-        nation: "The nation it belongs to, or null.",
-        founded: "When it was started.",
-        mayor: "Who runs the town.",
-        residents: "Everyone in the town, including the mayor.",
-        open: "Whether players can join without an invite.",
-        size: "How many chunks it has claimed.",
-        pvp: "Whether PvP is on in the town."
+        name: "spaces are underscores, like New_York",
+        nation: "null if it isn't in one",
+        founded: "dates are in UTC",
+        mayor: "in residents too",
+        residents: "includes the mayor",
+        open: "anyone can join, no invite needed",
+        size: "claimed chunks",
+        pvp: "town setting, plots can have their own"
     },
     nations: {
-        name: "The nation's name.",
-        leader: "Who leads the nation.",
-        founded: "When it was started.",
-        capital: "Its main town.",
-        towns: "Every town in the nation.",
-        open: "Whether towns can join without an invite.",
-        residents: "How many players live in its towns.",
-        size: "How many chunks its towns have claimed together.",
-        allies: "Nations it has allied with.",
-        enemies: "Nations it has declared as enemies."
+        name: "spaces are underscores here too",
+        leader: "the capital's mayor",
+        founded: "UTC",
+        capital: "in towns too",
+        towns: "includes the capital",
+        open: "any town can join, no invite needed",
+        residents: "players in all its towns",
+        size: "claimed chunks, all towns together",
+        allies: "[] if it has none",
+        enemies: "might not be mutual"
     },
     players: {
-        name: "Their Minecraft name.",
-        online: "Whether they're online right now.",
-        town: "The town they live in, or null.",
-        nation: "The nation their town belongs to, or null.",
-        joined: "When they first joined.",
-        seen: "When they were last online.",
-        playtime: "How many hours they've played.",
-        kills: "How many players they've killed.",
-        deaths: "How many times they've died, for any reason."
+        name: "their name when they last joined",
+        online: "the lobby doesn't count",
+        town: "null if they don't have one",
+        nation: "their town's nation, or null",
+        joined: "first time joining",
+        seen: "last online, or now",
+        playtime: "hours, rounded down",
+        kills: "players only, no mobs",
+        deaths: "from anything, not just PvP"
     }
 };
 
@@ -51,6 +51,6 @@ for (const Example of document.querySelectorAll("pre")) {
             Text ? `<span class="${Colon ? "key" : "text"}">${Text}</span>${Colon}` : `<span class="value">${Match}</span>`);
         const Note = Fields[Line.match(/"(\w+)":/)?.[1]];
 
-        return Note ? `<details><summary>${Code}</summary><p>${Note}</p></details>` : `<div>${Code}</div>`;
+        return Note ? `<details><summary><span>${Code}</span><span class="note">// ${Note}</span></summary></details>` : `<div>${Code}</div>`;
     }).join("");
 }
