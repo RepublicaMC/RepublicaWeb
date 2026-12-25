@@ -15,7 +15,7 @@
     --online: #6dd9a8;
     --offline: #ff6b6b;
 
-    --sans: "Archivo", system-ui, sans-serif;
+    --sans: "Noto Sans", system-ui, sans-serif;
 }
 
 @font-face {
@@ -122,6 +122,8 @@ nav svg {
 /* the Minecraft font, only sharp at multiples of 9px */
 .brand,
 header nav a,
+footer nav a,
+.page h2,
 .scene .lead,
 .scene code,
 .scene .badge,
@@ -324,8 +326,6 @@ code {
 
 .page h2 {
     margin-top: 2.5rem;
-    font-size: 1.25rem;
-    font-weight: 600;
 }
 
 .page p {
@@ -668,7 +668,7 @@ summary::after {
 footer {
     border-top: 1px solid var(--border);
     color: var(--muted);
-    font-size: 0.875rem;
+    font-size: 0.8125rem;
 }
 
 footer .container {
@@ -682,7 +682,11 @@ footer .container {
 
 footer nav {
     flex-wrap: wrap;
-    margin: 0 -0.75rem;
+    margin: 0 -0.5rem;
+}
+
+footer nav a {
+    padding-inline: 0.5rem;
 }
 
 @media (min-width: 40rem) {
