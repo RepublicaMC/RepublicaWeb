@@ -140,7 +140,8 @@ h1 span {
 }
 
 /* the homepage picture, fading into the page around the text */
-.scene {
+.scene,
+.missing {
     position: relative;
     isolation: isolate;
 }
@@ -165,16 +166,27 @@ h1 span {
     margin-top: 2rem;
 }
 
-/* page not found */
+/* page not found, with the same picture darkened behind it */
 
-.hero.missing {
+.missing::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: url("background.webp") center 35% / cover;
+    mask-image: linear-gradient(#000 30%, transparent);
+    opacity: 0.35;
+    content: "";
+}
+
+.missing .hero {
     grid-template-columns: none;
     text-align: center;
 }
 
-.missing img {
+.missing .hero img {
     display: block;
     margin: 0 auto 1.5rem;
+    filter: drop-shadow(-0.25rem 0.5rem 0.75rem rgb(0 0 0 / 70%));
 }
 
 .back {
@@ -349,6 +361,17 @@ code {
     text-decoration: underline;
 }
 
+/* bans and api */
+
+.centered > * {
+    margin-inline: auto;
+}
+
+.centered > h1,
+.centered > p {
+    text-align: center;
+}
+
 /* bans */
 
 .search {
@@ -467,18 +490,10 @@ small {
 .page .empty {
     margin: 0;
     padding: 1.5rem 1rem;
+    text-align: center;
 }
 
 /* api */
-
-.api > * {
-    margin-inline: auto;
-}
-
-.api > h1,
-.api > p {
-    text-align: center;
-}
 
 .page > .address {
     display: flex;
