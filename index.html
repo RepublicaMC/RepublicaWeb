@@ -29,29 +29,26 @@
     </div>
 </header>
 
-<main class="container hero">
-    <div>
+<main class="hero scene">
+    <div class="container">
         <h1>Earth <span>in Minecraft</span></h1>
         <p class="lead">Start a town, join a nation and fight for territory on a map of the real world.</p>
-    </div>
 
-    <section class="card" aria-label="Server status" data-state="checking">
-        <button class="card-top" type="button" data-copy>
-            <span class="badge">IP</span>
-            <code>play.republicamc.net</code>
-            <span class="icon">
-                <svg class="idle" role="img" aria-label="Copy server IP" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
-                <svg class="done" role="img" aria-label="Copied" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>
-            </span>
-        </button>
-        <div class="card-art">
-            <img src="https://republicamc.github.io/CDN/item/filled_map.png" alt="" width="256" height="256">
-        </div>
-        <div class="card-bottom" role="status">
-            <span id="message">Checking the server</span>
-            <span id="state">Checking</span>
-        </div>
-    </section>
+        <section class="card" aria-label="Server status" data-state="checking">
+            <button class="card-top" type="button" data-copy>
+                <span class="badge">IP</span>
+                <code>play.republicamc.net</code>
+                <span class="icon">
+                    <svg class="idle" role="img" aria-label="Copy server IP" viewBox="0 0 9 9"><path d="M3 0h6v6H7V5h1V1H4v1H3zM0 3h6v6H0zm1 1v4h4V4z"/></svg>
+                    <svg class="done" role="img" aria-label="Copied" viewBox="0 0 9 9"><path d="M8 1h1v2H8v1H7v1H6v1H5v1H4v1H3V7H2V6H1V5H0V4h2v1h1v1h1V5h1V4h1V3h1V2h1z"/></svg>
+                </span>
+            </button>
+            <div class="card-bottom" role="status">
+                <span id="message">Checking the server</span>
+                <span id="state">Checking</span>
+            </div>
+        </section>
+    </div>
 </main>
 
 <footer>
