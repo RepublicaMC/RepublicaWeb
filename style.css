@@ -338,11 +338,19 @@ code {
 
 .page > * {
     max-width: 35rem;
+    margin-inline: auto;
     text-wrap: pretty;
 }
 
 .page h1 {
     font-size: clamp(2.25rem, 5vw, 3rem);
+}
+
+.page h1,
+.page h1 + p,
+.centered > p,
+.part h2 {
+    text-align: center;
 }
 
 .page h2 {
@@ -356,20 +364,14 @@ code {
     color: var(--muted);
 }
 
+/* the first paragraph, under the date */
+.page h1 + p + p {
+    margin-top: 2rem;
+}
+
 .page a {
     color: var(--accent);
     text-decoration: underline;
-}
-
-/* bans and api */
-
-.centered > * {
-    margin-inline: auto;
-}
-
-.centered > h1,
-.centered > p {
-    text-align: center;
 }
 
 /* bans */
@@ -628,6 +630,10 @@ details:not([open]) .note {
 }
 
 @media (max-width: 55.99rem) {
+    .page > .parts {
+        max-width: 35rem;
+    }
+
     .part + .part {
         padding-top: 3rem;
         border-top: 1px solid var(--border);
