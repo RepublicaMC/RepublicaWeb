@@ -73,7 +73,7 @@ header {
     z-index: 1;
     border-bottom: 1px solid var(--border);
     background: rgb(13 12 11 / 80%);
-    backdrop-filter: blur(12px) saturate(1.5);
+    backdrop-filter: blur(12px);
 }
 
 header .container {
@@ -506,7 +506,6 @@ small {
     display: block;
     color: var(--muted);
     font-size: 0.875rem;
-    font-style: italic;
 }
 
 .page .empty {
