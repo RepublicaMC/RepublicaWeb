@@ -15,7 +15,11 @@ function Add(Ban) {
     const Row = Table.tBodies[0].insertRow();
     const Name = document.createElement("th");
     Name.scope = "row";
-    Name.textContent = Ban.name;
+    const Head = document.createElement("img");
+    Head.loading = "lazy";
+    Head.src = `https://minotar.net/helm/${Ban.name}/24.png`;
+    Head.alt = "";
+    Name.append(Head, Ban.name);
     Row.append(Name);
     Row.insertCell().textContent = Ban.reason;
 

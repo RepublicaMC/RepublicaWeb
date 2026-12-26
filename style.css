@@ -40,6 +40,19 @@ img {
     image-rendering: pixelated;
 }
 
+/* text can be selected, pictures and the top bar can't */
+header,
+img,
+svg {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+img,
+svg {
+    pointer-events: none;
+}
+
 :focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -470,6 +483,14 @@ tbody tr {
 tbody th {
     font-weight: 600;
     white-space: nowrap;
+}
+
+tbody img {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-right: 0.625rem;
+    vertical-align: middle;
+    image-rendering: pixelated;
 }
 
 tbody td:nth-child(2) {
